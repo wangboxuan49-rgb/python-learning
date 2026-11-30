@@ -29,3 +29,31 @@ class Solution:
             return True
         else:
             return False
+
+"""
+# 思路：利用双指针来判断回文串，两个指针指向字符串首尾，如果遇到非字符情况，指针会跳过
+# 当两个指针都指着字符时，先将其转换为小写，再进行比较，相同则进行下一轮比较，直至左指针超过右指针
+# 时间复杂度 O(n) ，空间复杂度 O(1)
+class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        if s == '':
+            return True
+
+        left = 0
+        right = len(s) - 1
+
+        while left <= right:
+            if not s[left].isalnum():
+                left += 1
+                continue
+            if not s[right].isalnum():
+                right -= 1
+                continue
+
+            if s[left].lower() != s[right].lower():
+                return False
+            left += 1
+            right -= 1
+        
+        return True
+"""
