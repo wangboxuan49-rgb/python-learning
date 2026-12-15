@@ -24,3 +24,17 @@ class Solution:
         # 第二次循环，把后面都设为零
         for val in range(count,len(nums)):
             nums[val] = 0
+
+"""
+# 思路：遇到零，快指针继续遍历。遇到非零元素且两个指针位置不同，移动元素并将原位置清零。遇到非零元素，无论是否发生移动，慢指针都向右移动。
+class Solution:
+    def moveZeroes(self, nums: list[int]) -> None:
+        write = 0
+
+        for index,num in enumerate(nums):
+            if num != 0:
+                if write != index:
+                    nums[write] = num
+                    nums[index] = 0
+                write += 1
+"""
